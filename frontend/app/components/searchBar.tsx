@@ -17,25 +17,25 @@ export default function SearchBar() {
   }, [searchQuery]);
 
   const navigateToResults = (nextQuery: string) => {
-    const trimmedQuery = nextQuery.trim();
+    const trimmedQuery = nextQuery.trim(); //i am trimming the query so that there is no white spaces are there
 
     if (!trimmedQuery) {
       router.push("/home");
       return;
     }
 
-    const params = new URLSearchParams({ query: trimmedQuery });
-    router.push(`/home?${params.toString()}`);
+    const params = new URLSearchParams({ query: trimmedQuery }); //this helps to convert string into url format
+    router.push(`/home?${params.toString()}`); //pushing the user to the article
   };
 
-  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => { //this stores the values in the search bar
     e.preventDefault();
     navigateToResults(query);
   };
 
   const handleCategories = (category: string) => {
     setQuery(category);
-    navigateToResults(category);
+    navigateToResults(category); //sending categories too for the query
   };
 
   return (
@@ -44,7 +44,7 @@ export default function SearchBar() {
         <input
           type="text"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => setQuery(e.target.value)} //keeps track of the event
           placeholder="Search global news..."
           className="flex-1 p-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#1c1b20] text-[#1c1b20]"
         />

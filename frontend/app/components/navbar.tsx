@@ -56,15 +56,20 @@ export default function Navbar() {
   }, [router]);
 
   return (
-    <div className="h-[5rem] bg-black flex items-center justify-between p-10">
-      <div className="text-white text-3xl">NovaNews</div>
-      <div className="text-white text-3xl">
-        {loading ? "Loading..." : `Welcome, ${user?.name || "User"}`}
-      </div>
-      <div className="flex items-center gap-3">
+    <div className="bg-black px-4 py-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            NovaNews
+          </div>
+          <div className="mt-1 text-sm text-white/70">
+            {loading ? "Loading..." : `Welcome, ${user?.name || "User"}`}
+          </div>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
         <button
           onClick={() => router.push(pathname === "/library" ? "/home" : "/library")}
-          className="px-4 py-2 bg-white text-black rounded-md hover:bg-gray-200"
+          className="w-full rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-gray-200 sm:w-auto"
         >
           {pathname === "/library" ? "Home" : "Library"}
         </button>
@@ -73,10 +78,11 @@ export default function Navbar() {
             localStorage.removeItem("token");
             router.push("/");
           }}
-          className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
+          className="w-full rounded-lg bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600 sm:w-auto"
         >
           Log Out
         </button>
+        </div>
       </div>
     </div>
   );

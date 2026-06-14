@@ -6,50 +6,51 @@ import { useRouter } from "next/navigation";
 import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
 
 export default function Login() {
-  const [isLogin, setIsLogin] = useState(true);
-  const [formData, setFormData] = useState({
+  const [isLogin, setIsLogin] = useState(true); // the login and the signup is in the same page. so i am just changing it to get login
+  const [formData, setFormData] = useState({ //if i am creating a new user, then only i am mainly using it
     name: "",
     email: "",
     password: "",
   });
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false); //this is only for the google login / signup button 
 
-  const router = useRouter();
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  const router = useRouter(); //using just for a function in it, .push
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL; //my backend url
+  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID; // this is from google auth
 
   const toggleMode = () => {
-    setIsLogin((prev) => !prev);
+    setIsLogin((prev) => !prev); // this is just to change islogin false to true on click
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({ ...formData, [e.target.name]: e.target.value }); //this is handling the data i am putting in signup or login(it just changes)
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
+    e.preventDefault(); // this is to prevent any issues while loading or any predefined values before in the box
+    setLoading(true); // i am asuming my formData is filled
 
-    const endpoint = isLogin ? "/login" : "/register";
+    const endpoint = isLogin ? "/login" : "/register"; //this is the endpoint in the in the api
 
     try {
       if (!apiUrl) {
-        throw new Error("NEXT_PUBLIC_API_URL is not configured.");
+        throw new Error("NEXT_PUBLIC_API_URL is not configured."); //if i dont have api url in my .env.local, then it will throw me error
       }
 
-      const res = await fetch(`${apiUrl}/auth${endpoint}`, {
+      const res = await fetch(`${apiUrl}/auth${endpoint}`, { // defining a variable res which will have the result is stored here.
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-      const data = await res.json();
+      const data = await res.json(); //i am changing the structure of the response and the taking the data out of the variable 
+      // console.log(data)
 
       if (res.ok && data.token) {
-        localStorage.setItem("token", data.token);
-        router.push("/home");
+        localStorage.setItem("token", data.token); //now if response is okay and i have got token from data, i am storing it locally
+        router.push("/home"); //then i am pushing the user to home as he has completed the auth process
       } else {
-        alert(data.error || "Authentication Failed");
+        alert(data.error || "Authentication Failed"); //if it fails
       }
     } catch (err) {
       console.error(err);
@@ -77,9 +78,10 @@ export default function Login() {
       const res = await fetch(`${apiUrl}/auth/google-login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: credentialResponse.credential }),
+        body: JSON.stringify({ idToken: credentialResponse.credential }), //nction from googles library itself
       });
       const data = await res.json();
+      console.log(data)
 
       if (res.ok && data.token) {
         localStorage.setItem("token", data.token);
@@ -96,9 +98,10 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F2F0EF]">
-      <div className="hidden lg:flex lg:w-1/2 bg-[#1c1b20] items-center justify-center p-12 text-white">
+    <div className="flex flex-row-reverse min-h-screen bg-[#F2F0EF]">
+      <div className="hidden lg:flex lg:w-1/2 bg-[#101012] items-center justify-center p-12 text-white">
         <div className="max-w-lg">
+          <h3 className="text-4xl font-bold text-gray-400">Hi There!</h3>
           <h1 className="text-5xl font-bold mb-6">Welcome to NovaNews</h1>
           <p className="text-lg text-gray-400">
             A full-stack personalized news dashboard with AI-powered summaries.
@@ -134,7 +137,7 @@ export default function Login() {
                   required
                   autoComplete="name"
                   value={formData.name}
-                  onChange={handleChange}
+                  onChange={handleChange} //just a event listner which take the values when the e changes.
                   className="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-900 focus:border-[#1c1b20]/30 focus:outline-none focus:ring-2 focus:ring-[#1c1b20]/50 transition-colors"
                   placeholder="Your Name"
                 />
@@ -160,7 +163,6 @@ export default function Login() {
                 placeholder="Your Email"
               />
             </div>
-
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label
@@ -169,14 +171,14 @@ export default function Login() {
                 >
                   Password
                 </label>
-                {isLogin && (
+                {/* {isLogin && (
                   <a
                     href="#"
                     className="text-sm font-semibold text-[#1c1b20]/80 hover:text-[#1c1b20]/50"
                   >
                     Forgot password?
                   </a>
-                )}
+                )} */}
               </div>
               <input
                 id="password"

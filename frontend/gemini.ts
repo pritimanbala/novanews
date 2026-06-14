@@ -2,7 +2,13 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({});
+if(!process.env.GEMINI_API_KEY){
+  console.log("GEMINI_API_KEY is not configured")
+}
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY
+});
 
 export async function generateSummary(
   title: string | null,
@@ -10,8 +16,9 @@ export async function generateSummary(
   content: string | null,
 ) {
   try {
+    console.log("the gemini key is working")
     const prompt = `
-      Write a concise, exactly 2-sentence summary of the following news article.
+      Write a concise, exactly 3-sentence summary of the following news article.
       
       Title: ${title || "N/A"}
       Description: ${description || "N/A"}
